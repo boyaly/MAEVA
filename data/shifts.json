@@ -1,0 +1,702 @@
+[
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "13:00",
+    "end": "23:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "18:00",
+    "end": "22:00",
+    "departement": "Service",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "08:00",
+    "end": "14:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "15:00",
+    "end": "22:00",
+    "departement": "Cuisinier",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "10:00",
+    "end": "00:00",
+    "departement": "Pizzaiolo",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Soir",
+    "start": "19:00",
+    "end": "23:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "11:00",
+    "end": "14:00",
+    "departement": "Plonge",
+    "nb_personnes": 1
+  },
+  {
+    "day": 0,
+    "date": "2025-10-08",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  },
+  {
+    "day": 1,
+    "date": "2025-10-09",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  },
+  {
+    "day": 2,
+    "date": "2025-10-10",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  },
+  {
+    "day": 3,
+    "date": "2025-10-11",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  },
+  {
+    "day": 4,
+    "date": "2025-10-12",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  },
+  {
+    "day": 5,
+    "date": "2025-10-13",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  },
+  {
+    "day": 6,
+    "date": "2025-10-14",
+    "semaine": 1,
+    "service": "Midi",
+    "start": "07:00",
+    "end": "10:00",
+    "departement": "Nettoyage",
+    "nb_personnes": 1
+  }
+]

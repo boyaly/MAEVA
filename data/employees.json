@@ -1,0 +1,782 @@
+[
+  {
+    "id": "_sebastien",
+    "name": "Sebastien ",
+    "roles": [
+      "Pizzaiolo"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_alawa",
+    "name": "Alawa ",
+    "roles": [
+      "Pizzaiolo"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_yehia",
+    "name": "Yehia ",
+    "roles": [
+      "Plonge"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_mendy",
+    "name": "Mendy ",
+    "roles": [
+      "Plonge"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_mario",
+    "name": "Mario ",
+    "roles": [
+      "Cuisinier"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_marizio",
+    "name": "Marizio ",
+    "roles": [
+      "Cuisinier"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_dylan",
+    "name": "Dylan ",
+    "roles": [
+      "Cuisinier",
+      "Plonge"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_juan luca",
+    "name": "Juan Luca ",
+    "roles": [
+      "Cuisinier",
+      "Plonge",
+      "Service",
+      "Pizzaiolo"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_michel",
+    "name": "Michel ",
+    "roles": [
+      "Service"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_marco",
+    "name": "Marco ",
+    "roles": [
+      "Service"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_massimiliano",
+    "name": "Massimiliano ",
+    "roles": [
+      "Service"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:30"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "23:30"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_flavio",
+    "name": "Flavio ",
+    "roles": [
+      "Service"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "14:00"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_bata",
+    "name": "Bata ",
+    "roles": [
+      "Nettoyage"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 0,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "14:00"
+      },
+      {
+        "day": 6,
+        "start": "07:00",
+        "end": "14:00"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  },
+  {
+    "id": "_christian",
+    "name": "Christian ",
+    "roles": [
+      "Nettoyage"
+    ],
+    "max_hours_per_week": 42.0,
+    "min_rest_hours": 4.0,
+    "availability": [
+      {
+        "day": 1,
+        "start": "07:00",
+        "end": "23:45"
+      },
+      {
+        "day": 2,
+        "start": "07:00",
+        "end": "23:45"
+      },
+      {
+        "day": 3,
+        "start": "07:00",
+        "end": "23:45"
+      },
+      {
+        "day": 4,
+        "start": "07:00",
+        "end": "23:45"
+      },
+      {
+        "day": 5,
+        "start": "07:00",
+        "end": "23:45"
+      }
+    ],
+    "vacations": [],
+    "holidays": [],
+    "hourly_cost": 0.0,
+    "breaks": [
+      {
+        "type": "déjeuner",
+        "start": "12:00",
+        "end": "12:30"
+      },
+      {
+        "type": "diner",
+        "start": "19:00",
+        "end": "19:30"
+      }
+    ],
+    "conges_payes": 35,
+    "conges_payes_mois": 2.92,
+    "jours_feries_travailles": []
+  }
+]

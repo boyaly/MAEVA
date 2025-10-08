@@ -1,0 +1,462 @@
+
+import streamlit as st
+import os
+import json
+from datetime import time
+
+days = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
+
+PROJECT_ROOT = os.path.abspath(os.path.join(os.path.dirname(__file__), '..', '..'))
+DATA_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'employees.json')
+SHIFTS_PATH = os.path.join(os.path.dirname(__file__), '..', 'data', 'shifts.json')
+
+st.set_page_config(page_title="MAEVA Restaurant Scheduler", layout="wide")
+st.title("MAEVA - Gestion des employés et planning")
+st.info(f"Chemin du fichier employés utilisé : {DATA_PATH}")
+
+page = st.sidebar.selectbox(
+    "Navigation",
+    [
+        "Accueil (Ajouter un employé)",
+        "Liste des employés",
+        "Gestion des shifts",
+        "Planning optimal",
+        "Gestion des congés",
+        "Export PDF/Excel",
+        "Diagnostics"
+    ]
+)
+
+# --- Gestion des congés ---
+if page == "Gestion des congés":
+    st.subheader("Gestion des congés et jours à récupérer")
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            employees = json.load(f)
+        import pandas as pd
+        rows = []
+        for emp in employees:
+            rows.append({
+                "Nom": emp["name"],
+                "Congés payés restants": emp.get("conges_payes", 35),
+                "Congés payés/mois": emp.get("conges_payes_mois", 2.92),
+                "Jours fériés travaillés": ", ".join(emp.get("jours_feries_travailles", []))
+            })
+        df = pd.DataFrame(rows)
+        st.dataframe(df, use_container_width=True)
+        st.info("Pour chaque salarié, vous pouvez visualiser le compteur de congés payés et les jours fériés travaillés à récupérer.")
+    else:
+        st.info("Fichier employés non trouvé.")
+# --- Gestion des shifts ---
+if page == "Gestion des shifts":
+    st.caption("Le nombre de personnes indiqué s'applique à chaque département sélectionné. Si vous sélectionnez plusieurs départements, ce nombre sera utilisé pour chacun.")
+    st.title("Gestion des shifts")
+    days = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
+    departements = ["Service", "Cuisinier", "Pizzaiolo", "Plonge", "Nettoyage"]
+    # Ajout d'un shift
+    st.subheader("Ajouter des shifts")
+    planning_start_date = st.date_input("Date de début du planning", key="planning_start_date")
+    mode = st.radio("Type de planning", ["Hebdomadaire", "Mensuel"], horizontal=True)
+    nb_semaines = 4 if mode == "Mensuel" else 1
+    services = ["Midi", "Soir"]
+    selected_service = st.selectbox("Service", options=services, key="service_select")
+    selected_days = st.multiselect("Jours", options=list(enumerate(days)), format_func=lambda x: x[1])
+    selected_departements = st.multiselect("Départements", options=departements)
+    heures = [time(h,0) for h in range(7,24)] + [time(0,0)]
+    start = st.selectbox("Heure de début", options=heures, format_func=lambda t: t.strftime("%H:%M"), index=0, key="shift_start")
+    end = st.selectbox("Heure de fin", options=heures, format_func=lambda t: t.strftime("%H:%M"), index=5, key="shift_end")
+    nb_personnes = st.number_input("Nombre de personnes par département", min_value=1, value=1)
+    if st.button("Ajouter les shifts"):
+        if not selected_days or not selected_departements or not planning_start_date:
+            st.warning("Veuillez sélectionner au moins un jour, un département et une date de début.")
+        else:
+            import datetime
+            if os.path.exists(SHIFTS_PATH):
+                with open(SHIFTS_PATH, "r", encoding="utf-8") as f:
+                    shifts = json.load(f)
+            else:
+                shifts = []
+            count = 0
+            for semaine in range(nb_semaines):
+                semaine_start = planning_start_date + datetime.timedelta(days=semaine*7)
+                for day in selected_days:
+                    for dept in selected_departements:
+                        shift_date = semaine_start + datetime.timedelta(days=day[0])
+                        date_str = shift_date.strftime("%Y-%m-%d")
+                        shift = {
+                            "day": day[0],
+                            "date": date_str,
+                            "semaine": semaine+1,
+                            "service": selected_service,
+                            "start": start.strftime("%H:%M"),
+                            "end": end.strftime("%H:%M"),
+                            "departement": dept,
+                            "nb_personnes": nb_personnes
+                        }
+                        shifts.append(shift)
+                        count += 1
+            with open(SHIFTS_PATH, "w", encoding="utf-8") as f:
+                json.dump(shifts, f, ensure_ascii=False, indent=2)
+            st.success(f"{count} shift(s) ajouté(s) !")
+            st.rerun()
+    # Affichage et suppression des shifts
+    st.subheader("Liste des shifts")
+    if os.path.exists(SHIFTS_PATH):
+        with open(SHIFTS_PATH, "r", encoding="utf-8") as f:
+            shifts = json.load(f)
+        if shifts:
+            jours_feries_genevois = [
+                "2025-01-01", "2025-01-02", "2025-03-19", "2025-04-18", "2025-04-21", "2025-05-01", "2025-05-29", "2025-06-09", "2025-08-01", "2025-09-07", "2025-12-25", "2025-12-31"
+            ]
+            import pandas as pd
+            from collections import defaultdict
+            # Regroup shifts by (departement, start, end, nombre)
+            grouped = defaultdict(list)
+            for s in shifts:
+                key = (s.get("departement", ""), s["start"], s["end"], s.get("nb_personnes", ""))
+                grouped[key].append((s["day"], s.get("date", ""), s.get("semaine", 1)))
+            rows = []
+            for (dept, start, end, nombre), day_date_list in grouped.items():
+                jours = [days[i] for i, _, _ in day_date_list]
+                dates = [d for _, d, _ in day_date_list]
+                semaines = [str(s) for _, _, s in day_date_list]
+                if len(jours) == 7:
+                    jour = "Lun-Dim"
+                else:
+                    jour = ", ".join(jours)
+                date_str = ", ".join(dates)
+                semaine_str = ", ".join(sorted(set(semaines)))
+                feries = [d for d in dates if d in jours_feries_genevois]
+                rows.append({
+                    "Semaine(s)": semaine_str,
+                    "Jour": jour,
+                    "Date(s)": date_str,
+                    "Département": dept,
+                    "Début": start,
+                    "Fin": end,
+                    "Nombre": nombre,
+                    "Jour férié": ", ".join(feries) if feries else ""
+                })
+            df_shifts = pd.DataFrame(rows)
+            st.dataframe(df_shifts, use_container_width=True)
+            to_delete = st.multiselect("Sélectionner les shifts à supprimer", [f"{days[s['day']]} {s['start']}-{s['end']}" for s in shifts], key="delete_shifts")
+            if st.button("Supprimer les shifts sélectionnés") and to_delete:
+                new_shifts = [s for s in shifts if f"{days[s['day']]} {s['start']}-{s['end']}" not in to_delete]
+                with open(SHIFTS_PATH, "w", encoding="utf-8") as f:
+                    json.dump(new_shifts, f, ensure_ascii=False, indent=2)
+                st.success(f"{len(to_delete)} shift(s) supprimé(s) !")
+                st.rerun()
+        else:
+            st.info("Aucun shift enregistré.")
+    else:
+        st.info("Fichier shifts non trouvé.")
+
+# --- Ajout d'un employé ---
+if page == "Accueil (Ajouter un employé)":
+    nom = st.text_input("Nom")
+    prenom = st.text_input("Prénom")
+    metiers = ["Service", "Cuisinier", "Pizzaiolo", "Plonge", "Nettoyage"]
+    roles = st.multiselect("Métiers", options=metiers)
+    max_hours = st.number_input("Heures max/semaine", min_value=1.0, max_value=60.0, value=42.0)
+    min_rest = st.number_input("Repos min. entre shifts (h)", min_value=0.0, max_value=24.0, value=4.0)
+    hourly_cost = st.number_input("Coût horaire (CHF)", min_value=0.0, value=0.0)
+    days = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
+    st.subheader("Disponibilités")
+    availability = []
+    for i, day in enumerate(days):
+        col1, col2 = st.columns(2)
+        with col1:
+            start = st.time_input(f"Début {day}", value=time(7,0), key=f"start_{day}")
+        with col2:
+            end = st.time_input(f"Fin {day}", value=time(23,30), key=f"end_{day}")
+        dispo = st.checkbox(f"Disponible le {day}", value=False, key=f"dispo_{day}")
+        if dispo:
+            availability.append({"day": i, "start": start.strftime("%H:%M"), "end": end.strftime("%H:%M")})
+    st.subheader("Congés et vacances")
+    jours_conges = st.multiselect("Jours de congé récurrents", days, key="jours_conges")
+    vacances = st.date_input("Vacances (sélectionner une période)", [], key="vacances")
+    if st.button("Ajouter l'employé"):
+        emp = {
+            "id": f"{nom.lower()}_{prenom.lower()}",
+            "name": f"{prenom} {nom}",
+            "roles": roles,
+            "max_hours_per_week": max_hours,
+            "min_rest_hours": min_rest,
+            "availability": availability,
+            "vacations": [days.index(j) for j in jours_conges],
+            "holidays": [str(d) for d in vacances] if vacances else [],
+            "hourly_cost": hourly_cost,
+            "breaks": [
+                {"type": "déjeuner", "start": "12:00", "end": "12:30"},
+                {"type": "diner", "start": "19:00", "end": "19:30"}
+            ],
+            "conges_payes": 35,
+            "conges_payes_mois": 2.92,
+            "jours_feries_travailles": []
+        }
+        if os.path.exists(DATA_PATH):
+            with open(DATA_PATH, "r", encoding="utf-8") as f:
+                data = json.load(f)
+        else:
+            data = []
+        data.append(emp)
+        with open(DATA_PATH, "w", encoding="utf-8") as f:
+            json.dump(data, f, ensure_ascii=False, indent=2)
+        st.success("Employé ajouté !")
+        st.rerun()
+
+# --- Liste des employés ---
+if page == "Liste des employés":
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            data = json.load(f)
+        if data:
+            import pandas as pd
+            df_emp = pd.DataFrame([{
+                "Nom": emp["name"],
+                "Métiers": ", ".join(emp["roles"]),
+                "Heures max/semaine": emp["max_hours_per_week"],
+                "Repos min (h)": emp["min_rest_hours"],
+                "Coût horaire": emp["hourly_cost"],
+                "ID": emp["id"]
+            } for emp in data])
+            st.dataframe(df_emp.drop(columns=["ID"]), use_container_width=True)
+            # Suppression multiple
+            to_delete = st.multiselect("Sélectionner les employés à supprimer", [f"{emp['name']} ({emp['id']})" for emp in data], key="delete_emps")
+            if st.button("Supprimer les employés sélectionnés") and to_delete:
+                new_data = [emp for emp in data if f"{emp['name']} ({emp['id']})" not in to_delete]
+                with open(DATA_PATH, "w", encoding="utf-8") as f:
+                    json.dump(new_data, f, ensure_ascii=False, indent=2)
+                st.success(f"{len(to_delete)} employé(s) supprimé(s) !")
+                st.rerun()
+        else:
+            st.info("Aucun employé enregistré.")
+    else:
+        st.info("Fichier employés non trouvé.")
+
+# --- Planning optimal ---
+if page == "Planning optimal":
+    st.subheader("Génération du planning optimal")
+    def generate_simple_schedule(employees, shifts):
+        import datetime
+        planning = []
+        unfilled = []
+        work_time = {}
+        emp_assignments = {}
+        # Pour chaque shift, on attribue une pause non simultanée par service
+        service_pause_slots = {}  # (date, service) -> liste des créneaux de pause déjà pris
+        for shift in shifts:
+            assigned = False
+            shift_start = datetime.datetime.strptime(shift['start'], "%H:%M")
+            shift_end = datetime.datetime.strptime(shift['end'], "%H:%M")
+            shift_duration = (shift_end - shift_start).total_seconds() / 3600
+            # Plages de pause possibles uniquement selon les heures
+            pause = 0.5  # 30 min par défaut
+            pause_start = None
+            pause_end = None
+            shift_date = shift.get('date', '')
+            pause_possible = True
+            # Pause possible uniquement après 2h de travail et pas sur la dernière heure
+            min_pause_time = shift_start + datetime.timedelta(hours=2)
+            max_pause_time = shift_end - datetime.timedelta(hours=1, minutes=30)
+            pause_possible = False
+            if min_pause_time < max_pause_time:
+                pause_start = min_pause_time
+                pause_end = pause_start + datetime.timedelta(minutes=30)
+                if pause_end <= shift_end:
+                    pause_possible = True
+            else:
+                pause_start = None
+                pause_end = None
+            max_daily = 8.67
+            for emp in employees:
+                emp_id = emp['id']
+                shift_service = shift.get('service', '')
+                shift_start_str = shift['start']
+                shift_end_str = shift['end']
+                if (emp_id, shift_date) not in work_time:
+                    work_time[(emp_id, shift_date)] = 0.0
+                assign_key = (emp_id, shift_date, shift_service, shift_start_str, shift_end_str)
+                if emp_assignments.get(assign_key, False):
+                    continue
+                for av in emp.get('availability', []):
+                    if av['day'] == shift['day'] and av['start'] <= shift['start'] and av['end'] >= shift['end']:
+                        total_work = work_time[(emp_id, shift_date)] + (shift_duration - (pause if pause_possible else 0))
+                        # Pause non simultanée : on vérifie le créneau pour le service/date
+                        pause_slot_key = (shift_date, shift_service)
+                        if pause_possible and pause_start and pause_end:
+                            taken_slots = service_pause_slots.get(pause_slot_key, [])
+                            overlap = any(
+                                (max(pause_start, slot[0]) < min(pause_end, slot[1]))
+                                for slot in taken_slots
+                            )
+                            if overlap:
+                                continue
+                        if total_work <= max_daily:
+                            planning.append({
+                                'shift': shift,
+                                'employee': emp['name'],
+                                'pause': pause if pause_possible else 0,
+                                'pause_start': pause_start.strftime("%H:%M") if pause_start and pause_possible else "",
+                                'pause_end': pause_end.strftime("%H:%M") if pause_end and pause_possible else ""
+                            })
+                            work_time[(emp_id, shift_date)] += (shift_duration - (pause if pause_possible else 0))
+                            emp_assignments[assign_key] = True
+                            if pause_possible and pause_start and pause_end:
+                                service_pause_slots.setdefault(pause_slot_key, []).append((pause_start, pause_end))
+                            assigned = True
+                            break
+                if assigned:
+                    break
+            if not assigned:
+                unfilled.append(shift)
+        diagnostic = None
+        if unfilled:
+            diagnostic = f"Shifts non pourvus ou dépassent la limite légale : {len(unfilled)}"
+        return planning, diagnostic
+    import pandas as pd
+    from collections import defaultdict
+    if os.path.exists(DATA_PATH) and os.path.exists(SHIFTS_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            employees = json.load(f)
+        with open(SHIFTS_PATH, "r", encoding="utf-8") as f:
+            shifts = json.load(f)
+        if employees and shifts:
+            def show_planning_table(planning, title):
+                # Regroup by shift (day, dept, start, end, nombre)
+                jours_feries_genevois = [
+                    "2025-01-01", "2025-01-02", "2025-03-19", "2025-04-18", "2025-04-21", "2025-05-01", "2025-05-29", "2025-06-09", "2025-08-01", "2025-09-07", "2025-12-25", "2025-12-31"
+                ]
+                grouped = defaultdict(list)
+                # Regrouper tous les shifts d'un employé sur un jour en une seule ligne
+                for entry in planning:
+                    s = entry['shift']
+                    pause_start = entry.get('pause_start', '')
+                    pause_end = entry.get('pause_end', '')
+                    key = (s.get('date', ''), s.get('semaine', 1), s.get('departement', ''), entry['employee'])
+                    grouped[key].append((s['start'], s['end'], pause_start, pause_end, s.get('nb_personnes', '')))
+                rows = []
+                for (date, semaine, dept, emp), vals in grouped.items():
+                    feries = date if date in jours_feries_genevois else ""
+                    # Fusionne tous les shifts du jour pour l'employé
+                    h_start = min([v[0] for v in vals])
+                    h_end = max([v[1] for v in vals])
+                    # Prend la première pause possible du jour
+                    pause_start = next((v[2] for v in vals if v[2]), "")
+                    pause_end = next((v[3] for v in vals if v[3]), "")
+                    nombre = vals[0][4]
+                    rows.append({
+                        "Semaine": semaine,
+                        "Date": date,
+                        "Département": dept,
+                        "Employé": emp,
+                        "Heure début service": h_start,
+                        "Heure fin service": h_end,
+                        "Heure début pause": pause_start,
+                        "Heure fin pause": pause_end,
+                        "Nombre": nombre,
+                        "Jour férié": feries
+                    })
+                df = pd.DataFrame(rows)
+                st.write(title)
+                st.dataframe(df, use_container_width=True)
+            col1, col2, col3 = st.columns(3)
+            with col1:
+                selected_date = st.date_input("Date du planning journalier", key="planning_jour")
+                if st.button("Générer planning journalier"):
+                    date_str = selected_date.strftime("%Y-%m-%d")
+                    daily_shifts = [s for s in shifts if s.get("date","") == date_str]
+                    planning, diagnostic = generate_simple_schedule(employees, daily_shifts)
+                    show_planning_table(planning, f"## Planning journalier ({date_str})")
+                    if diagnostic:
+                        st.warning(diagnostic)
+            with col2:
+                if st.button("Générer planning hebdomadaire"):
+                    planning, diagnostic = generate_simple_schedule(employees, shifts)
+                    show_planning_table(planning, "## Planning hebdomadaire")
+                    if diagnostic:
+                        st.warning(diagnostic)
+            with col3:
+                if st.button("Générer planning mensuel"):
+                    st.write("## Planning mensuel (4 semaines)")
+                    for week in range(1, 5):
+                        st.write(f"### Semaine {week}")
+                        planning, diagnostic = generate_simple_schedule(employees, shifts)
+                        show_planning_table(planning, "")
+                        if diagnostic:
+                            st.warning(f"Semaine {week}: {diagnostic}")
+        else:
+            st.info("Ajoutez des employés et des shifts pour générer le planning.")
+    else:
+        st.info("Fichiers employés ou shifts non trouvés.")
+
+# --- Export PDF/Excel ---
+if page == "Export PDF/Excel":
+    st.subheader("Export du planning")
+    import pandas as pd
+    from fpdf import FPDF
+    import openpyxl
+    if os.path.exists(DATA_PATH) and os.path.exists(SHIFTS_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            employees = json.load(f)
+        with open(SHIFTS_PATH, "r", encoding="utf-8") as f:
+            shifts = json.load(f)
+        if employees and shifts:
+            def generate_simple_schedule(employees, shifts):
+                planning = []
+                unfilled = []
+                for shift in shifts:
+                    assigned = False
+                    for emp in employees:
+                        for av in emp.get('availability', []):
+                            if av['day'] == shift['day'] and av['start'] <= shift['start'] and av['end'] >= shift['end']:
+                                planning.append({
+                                    'shift': shift,
+                                    'employee': emp['name']
+                                })
+                                assigned = True
+                                break
+                        if assigned:
+                            break
+                    if not assigned:
+                        unfilled.append(shift)
+                diagnostic = None
+                if unfilled:
+                    diagnostic = f"Shifts non pourvus : {len(unfilled)}"
+                return planning, diagnostic
+            planning, diagnostic = generate_simple_schedule(employees, shifts)
+            export_dir = os.path.join(PROJECT_ROOT, 'data')
+            if not os.path.exists(export_dir):
+                os.makedirs(export_dir)
+            if st.button("Exporter en Excel"):
+                df = pd.DataFrame([
+                    {
+                        "Jour": p['shift']['day'],
+                        "Début": p['shift']['start'],
+                        "Fin": p['shift']['end'],
+                        "Employé": p['employee']
+                    } for p in planning
+                ])
+                excel_path = os.path.join(export_dir, 'planning.xlsx')
+                df.to_excel(excel_path, index=False)
+                st.success(f"Planning exporté dans {excel_path}")
+            if st.button("Exporter en PDF"):
+                pdf = FPDF()
+                pdf.add_page()
+                pdf.set_font("Arial", size=12)
+                pdf.cell(200, 10, txt="Planning Hebdomadaire", ln=True, align='C')
+                for p in planning:
+                    txt = f"Jour: {p['shift']['day']} | Début: {p['shift']['start']} | Fin: {p['shift']['end']} | Employé: {p['employee']}"
+                    pdf.cell(200, 10, txt=txt, ln=True)
+                pdf_path = os.path.join(export_dir, 'planning.pdf')
+                pdf.output(pdf_path)
+                st.success(f"Planning exporté dans {pdf_path}")
+        else:
+            st.info("Ajoutez des employés et des shifts pour exporter le planning.")
+    else:
+        st.info("Fichiers employés ou shifts non trouvés.")
+
+# --- Diagnostics ---
+if page == "Diagnostics":
+    st.subheader("Diagnostics et erreurs")
+    st.info("Fonctionnalité à compléter : affichage des diagnostics en cas d'impossibilité de planning ou d'erreur.")
