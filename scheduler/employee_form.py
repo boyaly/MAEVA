@@ -23,8 +23,55 @@ page = st.sidebar.selectbox(
         "Planning optimal",
         "Gestion des congés",
         "Export PDF/Excel",
+        "Fiche de paie",
         "Diagnostics"
     ]
+)
+if page == "Fiche de paie":
+    st.title("Générer une fiche de paie")
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            employees = json.load(f)
+        emp_names = [emp["name"] for emp in employees]
+        emp_select = st.selectbox("Sélectionner un employé", emp_names)
+        emp = next((e for e in employees if e["name"] == emp_select), None)
+        mois = st.selectbox("Mois", ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"])
+        annee = st.number_input("Année", min_value=2020, max_value=2100, value=2025)
+        if emp:
+            st.subheader(f"Fiche de paie pour {emp['name']} - {mois} {annee}")
+            salaire_brut = emp.get("salaire_horaire",0)*emp.get("heures_mois",0) + emp.get("primes",0)
+            avs = salaire_brut * emp.get("deduction_avs",0)/100
+            lpp = salaire_brut * emp.get("deduction_lpp",0)/100
+            ac = salaire_brut * emp.get("deduction_ac",0)/100
+            impots = salaire_brut * emp.get("impots_source",0)/100
+            salaire_net = salaire_brut - avs - lpp - ac - impots
+            st.write(f"Salaire brut : {salaire_brut:.2f} CHF")
+            st.write(f"Déduction AVS : {avs:.2f} CHF")
+            st.write(f"Déduction LPP : {lpp:.2f} CHF")
+            st.write(f"Déduction AC : {ac:.2f} CHF")
+            st.write(f"Impôt à la source : {impots:.2f} CHF")
+            st.write(f"Salaire net : {salaire_net:.2f} CHF")
+            st.write(f"IBAN : {emp.get('iban','')}")
+            if st.button("Exporter la fiche de paie en PDF"):
+                from fpdf import FPDF
+                pdf = FPDF()
+                pdf.add_page()
+                pdf.set_font("Arial", size=12)
+                pdf.cell(200, 10, txt=f"Fiche de paie - {emp['name']} - {mois} {annee}", ln=True, align='C')
+                pdf.cell(200, 10, txt=f"Salaire brut : {salaire_brut:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Déduction AVS : {avs:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Déduction LPP : {lpp:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Déduction AC : {ac:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Impôt à la source : {impots:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Salaire net : {salaire_net:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"IBAN : {emp.get('iban','')}", ln=True)
+                export_dir = os.path.join(PROJECT_ROOT, 'data', 'exports')
+                if not os.path.exists(export_dir):
+                    os.makedirs(export_dir)
+                filename = f"fiche_paie_{emp['id']}_{annee}_{mois}.pdf"
+                pdf_path = os.path.join(export_dir, filename)
+                pdf.output(pdf_path)
+                st.success(f"Fiche de paie exportée dans {pdf_path}")
 )
 
 # --- Gestion des congés ---
@@ -153,21 +200,76 @@ if page == "Gestion des shifts":
 
 # --- Ajout d'un employé ---
 if page == "Accueil (Ajouter un employé)":
+    st.subheader("Informations pour la fiche de paie")
+    iban = st.text_input("IBAN")
+    taux_activite = st.number_input("Taux d'activité (%)", min_value=0, max_value=100, value=100)
+    salaire_horaire = st.number_input("Salaire horaire (CHF)", min_value=0.0, value=0.0)
+    heures_mois = st.number_input("Nombre d'heures travaillées ce mois", min_value=0.0, value=0.0)
+    primes = st.number_input("Primes/Indemnités (CHF)", min_value=0.0, value=0.0)
+    deduction_avs = st.number_input("Déduction AVS (%)", min_value=0.0, max_value=10.0, value=5.3)
+    deduction_lpp = st.number_input("Déduction LPP (%)", min_value=0.0, max_value=10.0, value=7.0)
+    deduction_ac = st.number_input("Déduction AC (%)", min_value=0.0, max_value=5.0, value=1.1)
+    impots_source = st.number_input("Impôt à la source (%)", min_value=0.0, max_value=30.0, value=0.0)
     nom = st.text_input("Nom")
     prenom = st.text_input("Prénom")
     adresse = st.text_input("Adresse")
     # Ajout upload documents (recto/verso)
-    st.subheader("Documents à joindre")
-    doc_ident_recto = st.file_uploader("Pièce d'identité - Recto", type=["pdf", "jpg", "jpeg", "png"], key="ident_recto")
-    doc_ident_verso = st.file_uploader("Pièce d'identité - Verso", type=["pdf", "jpg", "jpeg", "png"], key="ident_verso")
-    doc_avs_recto = st.file_uploader("Carte AVS - Recto", type=["pdf", "jpg", "jpeg", "png"], key="avs_recto")
-    doc_avs_verso = st.file_uploader("Carte AVS - Verso", type=["pdf", "jpg", "jpeg", "png"], key="avs_verso")
+    # Bloc d'upload documents déplacé ici, juste après identité
+    telephone = st.text_input("Numéro de téléphone")
+    nom = st.text_input("Nom")
+    prenom = st.text_input("Prénom")
+    adresse = st.text_input("Adresse")
     telephone = st.text_input("Numéro de téléphone")
     email = st.text_input("E-mail")
     statut = st.selectbox("Statut familial", ["Célibataire", "Marié(e)", "Enfants", "Autre"])
     nationalites = [
         "Afghan", "Albanais", "Algérien", "Allemand", "Américain", "Andorran", "Angolais", "Antiguais", "Argentin", "Arménien", "Australien", "Autrichien", "Azerbaïdjanais", "Bahaméen", "Bahreïni", "Bangladais", "Barbadien", "Belge", "Bélizien", "Béninois", "Bhoutanais", "Biélorusse", "Birman", "Bolivien", "Bosnien", "Botswanais", "Brésilien", "Britannique", "Brunéien", "Bulgare", "Burkinabé", "Burundais", "Cambodgien", "Camerounais", "Canadien", "Capverdien", "Centrafricain", "Chilien", "Chinois", "Chypriote", "Colombien", "Comorien", "Congolais", "Costaricien", "Croate", "Cubain", "Danois", "Djiboutien", "Dominicain", "Dominicain (République)", "Égyptien", "Émirati", "Équatorien", "Érythréen", "Espagnol", "Estonien", "Éthiopien", "Fidjien", "Finlandais", "Français", "Gabonais", "Gambien", "Géorgien", "Ghanéen", "Grec", "Grenadien", "Guatémaltèque", "Guinéen", "Guinéen-Bissau", "Guyanais", "Haïtien", "Hondurien", "Hongrois", "Indien", "Indonésien", "Irakien", "Iranien", "Irlandais", "Islandais", "Israélien", "Italien", "Ivoirien", "Jamaïcain", "Japonais", "Jordanien", "Kazakh", "Kényan", "Kirghize", "Kiribatien", "Koweïtien", "Laotien", "Letton", "Libanais", "Libérien", "Libyen", "Liechtensteinois", "Lituanien", "Luxembourgeois", "Macédonien", "Malaisien", "Malawite", "Maldivien", "Malien", "Maltais", "Marocain", "Marshallais", "Mauricien", "Mauritanien", "Mexicain", "Micronésien", "Moldave", "Monégasque", "Mongol", "Monténégrin", "Mozambicain", "Namibien", "Nauruan", "Néerlandais", "Néo-Zélandais", "Népali", "Nicaraguayen", "Nigérien", "Nigérian", "Norvégien", "Omanais", "Ougandais", "Ouzbek", "Pakistanais", "Palaosien", "Palestinien", "Panaméen", "Papouan", "Paraguayen", "Péruvien", "Philippin", "Polonais", "Portoricain", "Portugais", "Qatari", "Roumain", "Russe", "Rwandais", "Saint-Lucien", "Saint-Marinais", "Saint-Vincentais", "Salomonais", "Salvadorien", "Samoan", "Sénégalais", "Serbe", "Seychellois", "Sierra-Léonais", "Singapourien", "Slovaque", "Slovène", "Somalien", "Soudanais", "Sri-Lankais", "Suédois", "Suisse", "Surinamien", "Swazi", "Syriens", "Tadjik", "Tanzanien", "Tchadien", "Tchèque", "Thaïlandais", "Timorais", "Togolais", "Tongien", "Trinidadien", "Tunisien", "Turc", "Turkmène", "Tuvaluan", "Ukrainien", "Uruguayen", "Vanuatais", "Vénézuélien", "Vietnamien", "Yéménite", "Zambien", "Zimbabwéen"
     ]
+if page == "Fiche de paie":
+    st.title("Générer une fiche de paie")
+    if os.path.exists(DATA_PATH):
+        with open(DATA_PATH, "r", encoding="utf-8") as f:
+            employees = json.load(f)
+        emp_names = [emp["name"] for emp in employees]
+        emp_select = st.selectbox("Sélectionner un employé", emp_names)
+        emp = next((e for e in employees if e["name"] == emp_select), None)
+        mois = st.selectbox("Mois", ["Janvier", "Février", "Mars", "Avril", "Mai", "Juin", "Juillet", "Août", "Septembre", "Octobre", "Novembre", "Décembre"])
+        annee = st.number_input("Année", min_value=2020, max_value=2100, value=2025)
+        if emp:
+            st.subheader(f"Fiche de paie pour {emp['name']} - {mois} {annee}")
+            salaire_brut = emp.get("salaire_horaire",0)*emp.get("heures_mois",0) + emp.get("primes",0)
+            avs = salaire_brut * emp.get("deduction_avs",0)/100
+            lpp = salaire_brut * emp.get("deduction_lpp",0)/100
+            ac = salaire_brut * emp.get("deduction_ac",0)/100
+            impots = salaire_brut * emp.get("impots_source",0)/100
+            salaire_net = salaire_brut - avs - lpp - ac - impots
+            st.write(f"Salaire brut : {salaire_brut:.2f} CHF")
+            st.write(f"Déduction AVS : {avs:.2f} CHF")
+            st.write(f"Déduction LPP : {lpp:.2f} CHF")
+            st.write(f"Déduction AC : {ac:.2f} CHF")
+            st.write(f"Impôt à la source : {impots:.2f} CHF")
+            st.write(f"Salaire net : {salaire_net:.2f} CHF")
+            st.write(f"IBAN : {emp.get('iban','')}")
+            if st.button("Exporter la fiche de paie en PDF"):
+                from fpdf import FPDF
+                pdf = FPDF()
+                pdf.add_page()
+                pdf.set_font("Arial", size=12)
+                pdf.cell(200, 10, txt=f"Fiche de paie - {emp['name']} - {mois} {annee}", ln=True, align='C')
+                pdf.cell(200, 10, txt=f"Salaire brut : {salaire_brut:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Déduction AVS : {avs:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Déduction LPP : {lpp:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Déduction AC : {ac:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Impôt à la source : {impots:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"Salaire net : {salaire_net:.2f} CHF", ln=True)
+                pdf.cell(200, 10, txt=f"IBAN : {emp.get('iban','')}", ln=True)
+                export_dir = os.path.join(PROJECT_ROOT, 'data', 'exports')
+                if not os.path.exists(export_dir):
+                    os.makedirs(export_dir)
+                filename = f"fiche_paie_{emp['id']}_{annee}_{mois}.pdf"
+                pdf_path = os.path.join(export_dir, filename)
+                pdf.output(pdf_path)
+                st.success(f"Fiche de paie exportée dans {pdf_path}")
     nationalite = st.selectbox("Nationalité", options=nationalites, index=nationalites.index("Suisse") if "Suisse" in nationalites else 0)
     permis = ""
     permis_options = ["Permis B", "Permis C", "Permis G", "Permis L", "Permis F", "Permis N", "Permis S"]
@@ -177,6 +279,12 @@ if page == "Accueil (Ajouter un employé)":
         permis = st.text_input("Type de permis (optionnel)")
     num_avs = st.text_input("Numéro AVS")
     date_naissance = st.date_input("Date de naissance")
+    # Ajout upload documents (recto/verso) juste après identité
+    st.subheader("Documents à joindre")
+    doc_ident_recto = st.file_uploader("Pièce d'identité - Recto", type=["pdf", "jpg", "jpeg", "png"], key="ident_recto")
+    doc_ident_verso = st.file_uploader("Pièce d'identité - Verso", type=["pdf", "jpg", "jpeg", "png"], key="ident_verso")
+    doc_avs_recto = st.file_uploader("Carte AVS - Recto", type=["pdf", "jpg", "jpeg", "png"], key="avs_recto")
+    doc_avs_verso = st.file_uploader("Carte AVS - Verso", type=["pdf", "jpg", "jpeg", "png"], key="avs_verso")
     metiers = ["Service", "Cuisinier", "Pizzaiolo", "Plonge", "Nettoyage"]
     roles = st.multiselect("Métiers", options=metiers)
     max_hours = st.number_input("Heures max/semaine", min_value=1.0, max_value=60.0, value=42.0)
@@ -184,16 +292,6 @@ if page == "Accueil (Ajouter un employé)":
     hourly_cost = st.number_input("Coût horaire (CHF)", min_value=0.0, value=0.0)
     days = ["Lundi","Mardi","Mercredi","Jeudi","Vendredi","Samedi","Dimanche"]
     st.subheader("Disponibilités")
-    availability = []
-    for i, day in enumerate(days):
-        col1, col2 = st.columns(2)
-        with col1:
-            start = st.time_input(f"Début {day}", value=time(7,0), key=f"start_{day}")
-        with col2:
-            end = st.time_input(f"Fin {day}", value=time(23,30), key=f"end_{day}")
-        dispo = st.checkbox(f"Disponible le {day}", value=False, key=f"dispo_{day}")
-        if dispo:
-            availability.append({"day": i, "start": start.strftime("%H:%M"), "end": end.strftime("%H:%M")})
     st.subheader("Congés et vacances")
     jours_conges = st.multiselect("Jours de congé récurrents", days, key="jours_conges")
     vacances = st.date_input("Vacances (sélectionner une période)", [], key="vacances")
@@ -250,7 +348,16 @@ if page == "Accueil (Ajouter un employé)":
                 "conges_payes": conges_payes,
                 "conges_payes_mois": round(conges_payes/12,2),
                 "jours_feries_travailles": [],
-                "documents": doc_paths
+                "documents": doc_paths,
+                "iban": iban,
+                "taux_activite": taux_activite,
+                "salaire_horaire": salaire_horaire,
+                "heures_mois": heures_mois,
+                "primes": primes,
+                "deduction_avs": deduction_avs,
+                "deduction_lpp": deduction_lpp,
+                "deduction_ac": deduction_ac,
+                "impots_source": impots_source
             }
         if os.path.exists(DATA_PATH):
             with open(DATA_PATH, "r", encoding="utf-8") as f:
@@ -478,6 +585,10 @@ if page == "Export PDF/Excel":
     import pandas as pd
     from fpdf import FPDF
     import openpyxl
+    export_dir = os.path.join(PROJECT_ROOT, 'data', 'exports')
+    if not os.path.exists(export_dir):
+        os.makedirs(export_dir)
+    # Génération et export
     if os.path.exists(DATA_PATH) and os.path.exists(SHIFTS_PATH):
         with open(DATA_PATH, "r", encoding="utf-8") as f:
             employees = json.load(f)
@@ -507,10 +618,8 @@ if page == "Export PDF/Excel":
                     diagnostic = f"Shifts non pourvus : {len(unfilled)}"
                 return planning, diagnostic
             planning, diagnostic = generate_simple_schedule(employees, shifts)
-            export_dir = os.path.join(PROJECT_ROOT, 'data')
-            if not os.path.exists(export_dir):
-                os.makedirs(export_dir)
-            if st.button("Exporter en Excel"):
+            # Export Excel
+            if st.button("Exporter le planning en Excel"):
                 df = pd.DataFrame([
                     {
                         "Jour": p['shift']['day'],
@@ -519,10 +628,12 @@ if page == "Export PDF/Excel":
                         "Employé": p['employee']
                     } for p in planning
                 ])
-                excel_path = os.path.join(export_dir, 'planning.xlsx')
+                filename = f"planning_{pd.Timestamp.now().strftime('%Y%m%d_%H%M%S')}.xlsx"
+                excel_path = os.path.join(export_dir, filename)
                 df.to_excel(excel_path, index=False)
                 st.success(f"Planning exporté dans {excel_path}")
-            if st.button("Exporter en PDF"):
+            # Export PDF
+            if st.button("Exporter le planning en PDF"):
                 pdf = FPDF()
                 pdf.add_page()
                 pdf.set_font("Arial", size=12)
@@ -530,13 +641,26 @@ if page == "Export PDF/Excel":
                 for p in planning:
                     txt = f"Jour: {p['shift']['day']} | Début: {p['shift']['start']} | Fin: {p['shift']['end']} | Employé: {p['employee']}"
                     pdf.cell(200, 10, txt=txt, ln=True)
-                pdf_path = os.path.join(export_dir, 'planning.pdf')
+                filename = f"planning_{pd.Timestamp.now().strftime('%Y%m%d_%H%M%S')}.pdf"
+                pdf_path = os.path.join(export_dir, filename)
                 pdf.output(pdf_path)
                 st.success(f"Planning exporté dans {pdf_path}")
-        else:
-            st.info("Ajoutez des employés et des shifts pour exporter le planning.")
+    # Liste des fichiers exportés
+    st.subheader("Plannings exportés")
+    import glob
+    files = glob.glob(os.path.join(export_dir, "planning_*.pdf")) + glob.glob(os.path.join(export_dir, "planning_*.xlsx"))
+    if files:
+        for f in files:
+            col1, col2 = st.columns([3,1])
+            with col1:
+                st.write(os.path.basename(f))
+            with col2:
+                if st.button(f"Supprimer", key=f"del_{f}"):
+                    os.remove(f)
+                    st.success(f"Fichier supprimé : {os.path.basename(f)}")
+                    st.rerun()
     else:
-        st.info("Fichiers employés ou shifts non trouvés.")
+        st.info("Aucun planning exporté pour le moment.")
 
 # --- Diagnostics ---
 if page == "Diagnostics":
