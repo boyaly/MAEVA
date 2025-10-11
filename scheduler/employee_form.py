@@ -155,6 +155,19 @@ if page == "Gestion des shifts":
 if page == "Accueil (Ajouter un employé)":
     nom = st.text_input("Nom")
     prenom = st.text_input("Prénom")
+    adresse = st.text_input("Adresse")
+    telephone = st.text_input("Numéro de téléphone")
+    email = st.text_input("E-mail")
+    statut = st.selectbox("Statut familial", ["Célibataire", "Marié(e)", "Enfants", "Autre"])
+    nationalite = st.text_input("Nationalité")
+    permis = ""
+    permis_options = ["Permis B", "Permis C", "Permis G", "Permis L", "Permis F", "Permis N", "Permis S"]
+    if nationalite and nationalite.lower() != "suisse":
+        permis = st.selectbox("Type de permis (obligatoire)", permis_options)
+    else:
+        permis = st.text_input("Type de permis (optionnel)")
+    num_avs = st.text_input("Numéro AVS")
+    date_naissance = st.date_input("Date de naissance")
     metiers = ["Service", "Cuisinier", "Pizzaiolo", "Plonge", "Nettoyage"]
     roles = st.multiselect("Métiers", options=metiers)
     max_hours = st.number_input("Heures max/semaine", min_value=1.0, max_value=60.0, value=42.0)
@@ -176,9 +189,27 @@ if page == "Accueil (Ajouter un employé)":
     jours_conges = st.multiselect("Jours de congé récurrents", days, key="jours_conges")
     vacances = st.date_input("Vacances (sélectionner une période)", [], key="vacances")
     if st.button("Ajouter l'employé"):
+        # Calcul du nombre de congés payés selon l'âge
+        from datetime import date
+        age = None
+        if date_naissance:
+            today = date.today()
+            age = today.year - date_naissance.year - ((today.month, today.day) < (date_naissance.month, date_naissance.day))
+        conges_payes = 42 if age and age >= 60 else 35
+        if nationalite and nationalite.lower() != "suisse" and not permis:
+            st.error("Le type de permis est obligatoire pour les non-suisses.")
+            st.stop()
         emp = {
             "id": f"{nom.lower()}_{prenom.lower()}",
             "name": f"{prenom} {nom}",
+            "adresse": adresse,
+            "telephone": telephone,
+            "email": email,
+            "statut": statut,
+            "nationalite": nationalite,
+            "permis": permis,
+            "num_avs": num_avs,
+            "date_naissance": str(date_naissance),
             "roles": roles,
             "max_hours_per_week": max_hours,
             "min_rest_hours": min_rest,
@@ -190,8 +221,8 @@ if page == "Accueil (Ajouter un employé)":
                 {"type": "déjeuner", "start": "12:00", "end": "12:30"},
                 {"type": "diner", "start": "19:00", "end": "19:30"}
             ],
-            "conges_payes": 35,
-            "conges_payes_mois": 2.92,
+            "conges_payes": conges_payes,
+            "conges_payes_mois": round(conges_payes/12,2),
             "jours_feries_travailles": []
         }
         if os.path.exists(DATA_PATH):
@@ -212,23 +243,47 @@ if page == "Liste des employés":
             data = json.load(f)
         if data:
             import pandas as pd
-            df_emp = pd.DataFrame([{
-                "Nom": emp["name"],
-                "Métiers": ", ".join(emp["roles"]),
-                "Heures max/semaine": emp["max_hours_per_week"],
-                "Repos min (h)": emp["min_rest_hours"],
-                "Coût horaire": emp["hourly_cost"],
-                "ID": emp["id"]
-            } for emp in data])
-            st.dataframe(df_emp.drop(columns=["ID"]), use_container_width=True)
-            # Suppression multiple
-            to_delete = st.multiselect("Sélectionner les employés à supprimer", [f"{emp['name']} ({emp['id']})" for emp in data], key="delete_emps")
-            if st.button("Supprimer les employés sélectionnés") and to_delete:
-                new_data = [emp for emp in data if f"{emp['name']} ({emp['id']})" not in to_delete]
-                with open(DATA_PATH, "w", encoding="utf-8") as f:
-                    json.dump(new_data, f, ensure_ascii=False, indent=2)
-                st.success(f"{len(to_delete)} employé(s) supprimé(s) !")
-                st.rerun()
+            st.subheader("Liste des employés et édition")
+            for idx, emp in enumerate(data):
+                with st.expander(f"{emp['name']} ({emp['id']})"):
+                    col1, col2 = st.columns(2)
+                    with col1:
+                        emp['name'] = st.text_input("Nom complet", value=emp.get('name',''), key=f"name_{idx}")
+                        emp['adresse'] = st.text_input("Adresse", value=emp.get('adresse',''), key=f"adresse_{idx}")
+                        emp['telephone'] = st.text_input("Téléphone", value=emp.get('telephone',''), key=f"tel_{idx}")
+                        emp['email'] = st.text_input("E-mail", value=emp.get('email',''), key=f"email_{idx}")
+                        emp['statut'] = st.text_input("Statut familial", value=emp.get('statut',''), key=f"statut_{idx}")
+                        emp['nationalite'] = st.text_input("Nationalité", value=emp.get('nationalite',''), key=f"nat_{idx}")
+                        emp['permis'] = st.text_input("Permis", value=emp.get('permis',''), key=f"permis_{idx}")
+                        emp['num_avs'] = st.text_input("Numéro AVS", value=emp.get('num_avs',''), key=f"avs_{idx}")
+                        emp['date_naissance'] = st.text_input("Date de naissance", value=emp.get('date_naissance',''), key=f"naiss_{idx}")
+                    with col2:
+                        emp['roles'] = st.text_input("Métiers", value=", ".join(emp.get('roles',[])), key=f"roles_{idx}").split(',')
+                        emp['max_hours_per_week'] = st.number_input("Heures max/semaine", min_value=1.0, max_value=60.0, value=float(emp.get('max_hours_per_week',42)), key=f"maxh_{idx}")
+                        emp['min_rest_hours'] = st.number_input("Repos min. entre shifts (h)", min_value=0.0, max_value=24.0, value=float(emp.get('min_rest_hours',4)), key=f"minrest_{idx}")
+                        emp['hourly_cost'] = st.number_input("Coût horaire (CHF)", min_value=0.0, value=float(emp.get('hourly_cost',0)), key=f"cout_{idx}")
+                        # Gestion des congés
+                        st.markdown("**Congés**")
+                        emp['conges_payes'] = st.number_input("Jours de congés payés (solde)", min_value=0, max_value=42, value=int(emp.get('conges_payes',25)), key=f"conges_{idx}")
+                        emp['conges_payes_mois'] = round(emp['conges_payes']/12,2)
+                        emp['vacations'] = st.text_input("Jours de congé récurrents (0=Lun,1=Mar,...)", value=", ".join([str(j) for j in emp.get('vacations',[])]), key=f"vac_{idx}")
+                        emp['holidays'] = st.text_input("Vacances (dates)", value=", ".join(emp.get('holidays',[])), key=f"hol_{idx}").split(',')
+                        st.info(f"Solde de congés (1er janv - 31 déc) : {emp['conges_payes']} jours")
+                    col3, col4 = st.columns([1,1])
+                    with col3:
+                        if st.button(f"Enregistrer les modifications", key=f"save_{idx}"):
+                            data[idx] = emp
+                            with open(DATA_PATH, "w", encoding="utf-8") as f:
+                                json.dump(data, f, ensure_ascii=False, indent=2)
+                            st.success("Modifications enregistrées !")
+                            st.rerun()
+                    with col4:
+                        if st.button(f"Supprimer cet employé", key=f"del_{idx}"):
+                            data.pop(idx)
+                            with open(DATA_PATH, "w", encoding="utf-8") as f:
+                                json.dump(data, f, ensure_ascii=False, indent=2)
+                            st.success("Employé supprimé !")
+                            st.rerun()
         else:
             st.info("Aucun employé enregistré.")
     else:
