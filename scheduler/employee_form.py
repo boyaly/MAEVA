@@ -75,7 +75,6 @@ if page == "Fiche de paie":
                 pdf_path = os.path.join(export_dir, filename)
                 pdf.output(pdf_path)
                 st.success(f"Fiche de paie exportée dans {pdf_path}")
-
 # --- Gestion des congés ---
 if page == "Gestion des congés":
     st.subheader("Gestion des congés et jours à récupérer")
