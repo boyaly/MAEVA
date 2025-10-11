@@ -25,8 +25,11 @@ page = st.sidebar.selectbox(
         "Export PDF/Excel",
         "Fiche de paie",
         "Diagnostics"
-    ]
-)
+        ]
+    )
+
+# Les blocs if page == ... doivent suivre ici
+
 if page == "Fiche de paie":
     st.title("Générer une fiche de paie")
     if os.path.exists(DATA_PATH):
@@ -72,7 +75,6 @@ if page == "Fiche de paie":
                 pdf_path = os.path.join(export_dir, filename)
                 pdf.output(pdf_path)
                 st.success(f"Fiche de paie exportée dans {pdf_path}")
-)
 
 # --- Gestion des congés ---
 if page == "Gestion des congés":
