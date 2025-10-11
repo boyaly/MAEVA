@@ -156,10 +156,19 @@ if page == "Accueil (Ajouter un employé)":
     nom = st.text_input("Nom")
     prenom = st.text_input("Prénom")
     adresse = st.text_input("Adresse")
+    # Ajout upload documents (recto/verso)
+    st.subheader("Documents à joindre")
+    doc_ident_recto = st.file_uploader("Pièce d'identité - Recto", type=["pdf", "jpg", "jpeg", "png"], key="ident_recto")
+    doc_ident_verso = st.file_uploader("Pièce d'identité - Verso", type=["pdf", "jpg", "jpeg", "png"], key="ident_verso")
+    doc_avs_recto = st.file_uploader("Carte AVS - Recto", type=["pdf", "jpg", "jpeg", "png"], key="avs_recto")
+    doc_avs_verso = st.file_uploader("Carte AVS - Verso", type=["pdf", "jpg", "jpeg", "png"], key="avs_verso")
     telephone = st.text_input("Numéro de téléphone")
     email = st.text_input("E-mail")
     statut = st.selectbox("Statut familial", ["Célibataire", "Marié(e)", "Enfants", "Autre"])
-    nationalite = st.text_input("Nationalité")
+    nationalites = [
+        "Afghan", "Albanais", "Algérien", "Allemand", "Américain", "Andorran", "Angolais", "Antiguais", "Argentin", "Arménien", "Australien", "Autrichien", "Azerbaïdjanais", "Bahaméen", "Bahreïni", "Bangladais", "Barbadien", "Belge", "Bélizien", "Béninois", "Bhoutanais", "Biélorusse", "Birman", "Bolivien", "Bosnien", "Botswanais", "Brésilien", "Britannique", "Brunéien", "Bulgare", "Burkinabé", "Burundais", "Cambodgien", "Camerounais", "Canadien", "Capverdien", "Centrafricain", "Chilien", "Chinois", "Chypriote", "Colombien", "Comorien", "Congolais", "Costaricien", "Croate", "Cubain", "Danois", "Djiboutien", "Dominicain", "Dominicain (République)", "Égyptien", "Émirati", "Équatorien", "Érythréen", "Espagnol", "Estonien", "Éthiopien", "Fidjien", "Finlandais", "Français", "Gabonais", "Gambien", "Géorgien", "Ghanéen", "Grec", "Grenadien", "Guatémaltèque", "Guinéen", "Guinéen-Bissau", "Guyanais", "Haïtien", "Hondurien", "Hongrois", "Indien", "Indonésien", "Irakien", "Iranien", "Irlandais", "Islandais", "Israélien", "Italien", "Ivoirien", "Jamaïcain", "Japonais", "Jordanien", "Kazakh", "Kényan", "Kirghize", "Kiribatien", "Koweïtien", "Laotien", "Letton", "Libanais", "Libérien", "Libyen", "Liechtensteinois", "Lituanien", "Luxembourgeois", "Macédonien", "Malaisien", "Malawite", "Maldivien", "Malien", "Maltais", "Marocain", "Marshallais", "Mauricien", "Mauritanien", "Mexicain", "Micronésien", "Moldave", "Monégasque", "Mongol", "Monténégrin", "Mozambicain", "Namibien", "Nauruan", "Néerlandais", "Néo-Zélandais", "Népali", "Nicaraguayen", "Nigérien", "Nigérian", "Norvégien", "Omanais", "Ougandais", "Ouzbek", "Pakistanais", "Palaosien", "Palestinien", "Panaméen", "Papouan", "Paraguayen", "Péruvien", "Philippin", "Polonais", "Portoricain", "Portugais", "Qatari", "Roumain", "Russe", "Rwandais", "Saint-Lucien", "Saint-Marinais", "Saint-Vincentais", "Salomonais", "Salvadorien", "Samoan", "Sénégalais", "Serbe", "Seychellois", "Sierra-Léonais", "Singapourien", "Slovaque", "Slovène", "Somalien", "Soudanais", "Sri-Lankais", "Suédois", "Suisse", "Surinamien", "Swazi", "Syriens", "Tadjik", "Tanzanien", "Tchadien", "Tchèque", "Thaïlandais", "Timorais", "Togolais", "Tongien", "Trinidadien", "Tunisien", "Turc", "Turkmène", "Tuvaluan", "Ukrainien", "Uruguayen", "Vanuatais", "Vénézuélien", "Vietnamien", "Yéménite", "Zambien", "Zimbabwéen"
+    ]
+    nationalite = st.selectbox("Nationalité", options=nationalites, index=nationalites.index("Suisse") if "Suisse" in nationalites else 0)
     permis = ""
     permis_options = ["Permis B", "Permis C", "Permis G", "Permis L", "Permis F", "Permis N", "Permis S"]
     if nationalite and nationalite.lower() != "suisse":
@@ -199,32 +208,50 @@ if page == "Accueil (Ajouter un employé)":
         if nationalite and nationalite.lower() != "suisse" and not permis:
             st.error("Le type de permis est obligatoire pour les non-suisses.")
             st.stop()
-        emp = {
-            "id": f"{nom.lower()}_{prenom.lower()}",
-            "name": f"{prenom} {nom}",
-            "adresse": adresse,
-            "telephone": telephone,
-            "email": email,
-            "statut": statut,
-            "nationalite": nationalite,
-            "permis": permis,
-            "num_avs": num_avs,
-            "date_naissance": str(date_naissance),
-            "roles": roles,
-            "max_hours_per_week": max_hours,
-            "min_rest_hours": min_rest,
-            "availability": availability,
-            "vacations": [days.index(j) for j in jours_conges],
-            "holidays": [str(d) for d in vacances] if vacances else [],
-            "hourly_cost": hourly_cost,
-            "breaks": [
-                {"type": "déjeuner", "start": "12:00", "end": "12:30"},
-                {"type": "diner", "start": "19:00", "end": "19:30"}
-            ],
-            "conges_payes": conges_payes,
-            "conges_payes_mois": round(conges_payes/12,2),
-            "jours_feries_travailles": []
-        }
+            emp_id = f"{nom.lower()}_{prenom.lower()}"
+            doc_dir = os.path.join(PROJECT_ROOT, "data", "documents", emp_id)
+            if not os.path.exists(doc_dir):
+                os.makedirs(doc_dir)
+            doc_paths = {}
+            def save_doc(file, label):
+                if file:
+                    ext = file.name.split('.')[-1]
+                    path = os.path.join(doc_dir, f"{label}.{ext}")
+                    with open(path, "wb") as f:
+                        f.write(file.getbuffer())
+                    return path
+                return ""
+            doc_paths["ident_recto"] = save_doc(doc_ident_recto, "ident_recto")
+            doc_paths["ident_verso"] = save_doc(doc_ident_verso, "ident_verso")
+            doc_paths["avs_recto"] = save_doc(doc_avs_recto, "avs_recto")
+            doc_paths["avs_verso"] = save_doc(doc_avs_verso, "avs_verso")
+            emp = {
+                "id": emp_id,
+                "name": f"{prenom} {nom}",
+                "adresse": adresse,
+                "telephone": telephone,
+                "email": email,
+                "statut": statut,
+                "nationalite": nationalite,
+                "permis": permis,
+                "num_avs": num_avs,
+                "date_naissance": str(date_naissance),
+                "roles": roles,
+                "max_hours_per_week": max_hours,
+                "min_rest_hours": min_rest,
+                "availability": availability,
+                "vacations": [days.index(j) for j in jours_conges],
+                "holidays": [str(d) for d in vacances] if vacances else [],
+                "hourly_cost": hourly_cost,
+                "breaks": [
+                    {"type": "déjeuner", "start": "12:00", "end": "12:30"},
+                    {"type": "diner", "start": "19:00", "end": "19:30"}
+                ],
+                "conges_payes": conges_payes,
+                "conges_payes_mois": round(conges_payes/12,2),
+                "jours_feries_travailles": [],
+                "documents": doc_paths
+            }
         if os.path.exists(DATA_PATH):
             with open(DATA_PATH, "r", encoding="utf-8") as f:
                 data = json.load(f)
